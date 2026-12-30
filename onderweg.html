@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#000000">
+<title>Onderweg naar Kaprun</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700&display=swap">
+<link rel="stylesheet" href="onderweg.css">
+</head>
+<body>
+<header><a id="back" href="./">Terug naar het aftellen</a><h1>Onderweg naar Kaprun</h1><p id="demo" hidden>Voorbeeld met verzonnen auto's</p></header>
+<main>
+  <p id="msg" role="status" hidden></p>
+  <p id="net" hidden>Geen internet. We verbinden zodra het kan.</p>
+  <div id="map"></div>
+  <div class="cols">
+    <div>
+      <section id="load"><p>Rit wordt geladen.</p></section>
+      <section id="none" hidden>
+        <h2>Groepslink nodig</h2><p>Open de link die je in de groep hebt gekregen. Dan zie je de auto's en kun je jouw auto aanmelden.</p>
+      </section>
+      <section id="join" hidden>
+        <h2>Meld je auto aan</h2>
+        <form id="joinform"><label for="name">Naam van je auto of bestuurder</label><input id="name" maxlength="24" autocomplete="off" required><button>Aanmelden</button></form>
+        <p>Je locatie delen zet je daarna zelf aan.</p>
+      </section>
+      <section id="ride" hidden>
+        <button id="share">Deel mijn locatie</button>
+        <div id="live" hidden><b>Je deelt nu je locatie</b><p>Iedereen met de link ziet waar je bent. Laat deze pagina open: bij een vergrendeld scherm stopt de gps.</p></div>
+        <button id="stop" class="red" hidden>Stop en wis mijn locatie</button>
+        <div class="row"><button id="fit" class="dim">Alle auto's in beeld</button><button id="invite" class="dim">Groepslink delen</button><button id="leave" class="dim">Auto afmelden</button></div>
+        </section>
+    </div>
+    <section id="list" hidden><h2>Nog te rijden</h2><ul id="cars"></ul></section>
+  </div>
+</main>
+<script type="module" src="onderweg.js"></script>
+</body>
+</html>

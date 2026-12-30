@@ -1,0 +1,69 @@
+{
+  "p1": {
+    "list": "pack",
+    "text": "Vignet",
+    "note": "Alleen nog digitaal, op kenteken, via ASFINAG. 10 dagen kost in 2027 naar verwachting € 13.",
+    "done": false,
+    "order": 1
+  },
+  "p2": {
+    "list": "pack",
+    "text": "Paspoorten",
+    "done": false,
+    "order": 2
+  },
+  "p3": {
+    "list": "pack",
+    "text": "Jägermeister",
+    "done": false,
+    "order": 3
+  },
+  "p4": {
+    "list": "pack",
+    "text": "Sneeuwkettingen",
+    "done": false,
+    "order": 4
+  },
+  "p5": {
+    "list": "pack",
+    "text": "Oordoppen",
+    "done": false,
+    "order": 5
+  },
+  "t1": {
+    "list": "todo",
+    "text": "Après-ski",
+    "done": false,
+    "order": 1
+  },
+  "t2": {
+    "list": "todo",
+    "text": "Drinken voor prijzen",
+    "done": false,
+    "order": 2
+  },
+  "t3": {
+    "list": "todo",
+    "text": "Schnitzel eten",
+    "done": false,
+    "order": 3
+  },
+  "t4": {
+    "list": "todo",
+    "text": "Pizza abholen",
+    "done": false,
+    "order": 4
+  },
+  "t5": {
+    "list": "todo",
+    "text": "Binding afbreken en met de skibus fahren",
+    "done": false,
+    "order": 5
+  },
+  "t6": {
+    "list": "todo",
+    "text": "Op de bodem spugen",
+    "done": false,
+    "order": 6
+  }
+}

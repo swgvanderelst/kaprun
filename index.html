@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Hoe lang nog tot Kaprun</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Hoe lang nog tot Kaprun?">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700&display=swap">
+<style>
+:root{--bg:#000;--y:#FFE500;--card:#141414;--mut:#a3a3a3;--mint:#b8f5cd;--disp:Anton,Impact,"Arial Narrow Bold",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:#fff;font:500 17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;color-scheme:dark}
+h1,h2,h3,.num{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:1;margin:0}
+h1,h2,h3{color:var(--y)}
+h1{font-size:clamp(40px,7vw,52px)}
+h2{font-size:clamp(44px,7vw,52px)}
+h3{font-size:27px}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+section,footer{padding:clamp(44px,7vw,88px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+.photo{position:relative;isolation:isolate;background:#000}
+.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.photo::after{content:"";position:absolute;inset:0;z-index:-1}
+#top{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding-block:max(28px,4vw) 24px}
+#top::after{background:linear-gradient(#000000b0,#0000 34%,#0003 50%,#000000d9 88%,#000)}
+#top .in{width:100%}
+#top h1+p{font-size:19px;font-weight:700;margin-top:10px}
+#clock{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(18px,5vw,64px);color:var(--mint)}
+#clock .num{display:block;font-size:clamp(88px,22vw,250px);line-height:1;font-variant-numeric:tabular-nums}
+#clock small{font-family:var(--disp);text-transform:uppercase;font-size:clamp(20px,2.8vw,32px);line-height:1;display:block;margin-top:6px}
+#done{color:var(--mint);font-size:clamp(64px,15vw,170px)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.btn{min-height:48px;padding:8px 18px;border:0;border-radius:16px;background:var(--y);color:#000;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn.dim{background:#000000b8;color:#fff}
+.btn[disabled]{opacity:.6}
+#dep{min-height:36px;border:0;background:transparent;color:#fff;font-size:16px;width:auto}
+[hidden]{display:none!important}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
+.head p{max-width:46ch}
+.snow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.box{background:var(--card);border-radius:24px;padding:22px 18px}
+.stakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px)}
+.stake{display:flex;flex-direction:column}
+.stake .pit{height:270px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.stake .pit::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12px;margin-left:-6px;background:repeating-linear-gradient(var(--y) 0 27px,#000 27px 54px)}
+.stake .fill{background:#fff;color:#000;position:relative;border-radius:46% 54% 0 0/16px 16px 0 0;padding:16px 4px 0;text-align:center;min-height:calc(28px + clamp(34px,6vw,56px))}
+.stake .num{font-size:clamp(34px,6vw,56px)}
+.stake .num i{font-style:normal;text-transform:none;font-size:.45em;margin-left:3px}
+.stake b{border-top:4px solid var(--y);padding-top:10px}
+.stake span.m,.src{color:var(--mut)}
+.fc{list-style:none;margin:16px 0 0;padding:0}
+.fc li{display:grid;grid-template-columns:92px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:9px 0}
+.fc i{display:block;height:20px;background:#fff;border-radius:6px;min-width:4px}
+.fc b{text-align:right;font-variant-numeric:tabular-nums}
+.src{font-size:15px;margin-top:20px;max-width:75ch}
+#map{padding-top:0}
+#map svg{display:block;width:100%;height:auto;font:700 12.5px Archivo,sans-serif}
+.mapg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
+.mapg>div+div{display:grid;gap:18px;justify-items:start}
+#lifts>img{height:min(100%,900px)}
+#lifts::after{height:min(100%,901px);background:linear-gradient(#000,#0000008c 12%,#000000b3 55%,#000)}
+.big{font-size:clamp(84px,15vw,160px);color:var(--y)}
+.big i{font-style:normal;font-size:.4em}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(28px,5vw,72px)}
+.lift{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0}
+.lift .t{font-variant-numeric:tabular-nums;font-weight:700}
+.lift .tr{grid-column:1/-1;height:8px;border-radius:4px;background:#ffffff33;margin-top:5px}
+.lift .tr i{display:block;height:100%;border-radius:4px;background:var(--y)}
+.lift small{grid-column:1/-1;font-size:14px;margin-top:4px;color:#d6d6d6}
+.lg h3{margin-bottom:8px}.lg h3:not(:first-child){margin-top:28px}
+#party{background:var(--y);color:#000}
+#party h2,#party h3{color:#000}
+#party :focus-visible{outline-color:#000}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:44px}
+.day{background:#000;color:#fff;border-radius:24px;padding:18px}
+#party .day h3{color:var(--y);margin-bottom:12px}
+.day p{margin-top:12px}.day b{display:block;font-size:18px;line-height:1.3}
+.pub{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:4px 28px;padding:18px 0;border-top:3px solid #000}
+.pub h3{font-size:32px}
+.pub b{font-size:18px}
+.pub a{font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,72px)}
+.lh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.lh span{font-weight:700;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-bottom:1px solid #ffffff38}
+.list label{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:center;min-height:56px;padding:8px 0;cursor:pointer;font-size:19px;font-weight:700;overflow-wrap:anywhere}
+.list input{appearance:none;width:30px;height:30px;margin:0;border:3px solid var(--y);border-radius:9px;background:transparent;cursor:pointer}
+.list input:checked{background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.6'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.5'/%3E%3C/svg%3E") center/24px no-repeat}
+.list input:checked+span .x{text-decoration:line-through;opacity:.6}
+.list small{display:block;font-size:15px;font-weight:500;line-height:1.35;color:#c4c4c4;margin-top:2px}
+.del{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;opacity:.7}
+.del:hover{opacity:1}
+.add{display:flex;gap:8px;margin-top:16px}
+.add input,.car select,.car input,#newcar input{flex:1;width:100%;min-height:50px;padding:8px 14px;border:0;border-radius:16px;background:#262626;color:#fff;font-size:16px;font-weight:500}
+::placeholder{color:#a8a8a8}
+.add button,#newcar button{min-height:50px;padding:0 20px;border:0;border-radius:16px;background:var(--y);color:#000;font-weight:700}
+.empty{padding:14px 0;color:#c4c4c4}
+#todo{padding-block:clamp(64px,11vw,140px)}
+#todo::after{background:linear-gradient(#000,#0000 18% 82%,#000),linear-gradient(90deg,#000000d1,#00000030)}
+#todo .in>div{max-width:620px}
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.car{background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.car .lh{margin:0}
+.car .num.left{font-size:54px}
+.car .way{height:12px;border-radius:6px;background:#2e2e2e}.car .way i{display:block;height:100%;border-radius:6px;background:var(--y)}
+.car label,#newcar label{display:grid;gap:6px;font-weight:700}
+.car p{color:#c4c4c4}
+.car a.btn{text-decoration:none;justify-content:center}
+#newcar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:28px}
+footer{padding-block:32px;font-size:15px;color:#c4c4c4}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#262626;color:#fff;border-radius:18px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;z-index:9;min-height:56px}
+#toast button{min-height:42px;border:0;border-radius:12px;background:var(--y);color:#000;font-weight:700;padding:0 14px}
+@media(max-width:900px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.two,.snow,.lg,.mapg,.pub{grid-template-columns:minmax(0,1fr)}.lg>div+div{margin-top:-4px}.stake .pit{height:220px}}
+@media(max-width:600px){#newcar,.days{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="photo" id="top">
+  <img id="bg" alt="" src="img/3.jpg">
+  <div class="in">
+    <h1>Hoe lang nog tot Kaprun?</h1>
+    <p id="when">Donderdag 21 januari 2027</p>
+  </div>
+  <div class="in">
+    <div id="clock" role="timer"><div><span class="num" id="d">0</span><small id="dl">dagen</small></div><div><span class="num" id="h">0</span><small>uur</small></div><div><span class="num" id="m">0</span><small id="ml">minuten</small></div></div>
+    <h2 id="done" hidden>We gaan!</h2>
+    <div class="bar">
+      <label class="btn dim">Vertrek om <input type="time" id="dep" value="00:00"></label>
+      <button class="btn dim" id="nextp" type="button">Andere foto</button>
+    </div>
+  </div>
+</section>
+
+<section id="snow"><div class="in">
+  <div class="head"><h2>Sneeuw op de Kitzsteinhorn</h2><p id="sdate">Sneeuwbericht wordt geladen.</p></div>
+  <div class="snow" id="sbody" hidden>
+    <div class="box stakes" id="stakes"></div>
+    <div class="box"><h3>Verse sneeuw op komst</h3><ul class="fc" id="fc"></ul><p id="fresh" style="margin-top:14px"></p></div>
+  </div>
+  <p class="src" id="ssrc"></p>
+</div></section>
+
+<section id="map"><div class="in">
+  <div class="head"><h2>Het skigebied</h2></div>
+  <div class="mapg"><div><svg viewBox="0 0 420 440" role="img" aria-label="Schema van het skigebied: van Kaprun op 768 meter via Maiskogel, Langwied en Alpincenter naar de top op 3029 meter">
+<path d="M0 440V424L34 413Q62 350 86 306L100 282L118 255Q132 262 150 300L172 372L196 390Q206 300 222 216Q246 168 276 138L312 109L352 60L380 44L388 26L396 48L420 92V440Z" fill="#3a3a3a"/>
+<path d="M222 216Q246 168 276 138L312 109L352 60L380 44L388 26L396 48L420 92V150L398 128L376 158L352 140L326 176L300 164L276 200L250 194Z" fill="#fff"/>
+<g fill="none" stroke-linecap="round"><path d="M66 355L116 255" stroke="#fff" stroke-width="2"/><path d="M34 413L100 282" stroke="#FFE500" stroke-width="4"/><path d="M196 390L222 216" stroke="#FFE500" stroke-width="4"/><path d="M222 216L276 138" stroke="#FFE500" stroke-width="4"/><path d="M276 138L312 109" stroke="#000" stroke-width="4"/><path d="M312 109L352 60" stroke="#000" stroke-width="4"/><path d="M352 60L380 44" stroke="#000" stroke-width="4"/>
+<path d="M100 282Q160 262 222 216" stroke="#FFE500" stroke-width="4"/><path d="M276 138Q318 64 380 44" stroke="#FFE500" stroke-width="4"/></g>
+<circle cx="34" cy="413" r="5" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="100" cy="282" r="5" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="196" cy="390" r="5" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="222" cy="216" r="5" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="276" cy="138" r="5" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="380" cy="44" r="5" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="312" cy="109" r="3" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="352" cy="60" r="3" fill="#000" stroke="#FFE500" stroke-width="3"/>
+<text x="372" y="20" text-anchor="end" fill="#FFE500">Top, 3029 m</text><text x="300" y="74" text-anchor="end" fill="#fff">Gipfelbahn</text>
+<text x="266" y="130" text-anchor="end" fill="#FFE500">Alpincenter, 2450 m</text><text x="262" y="145" text-anchor="end" fill="#fff">Parasol-bar</text>
+<text x="240" y="180" text-anchor="end" fill="#fff">Gletscherjet 2</text><text x="212" y="204" text-anchor="end" fill="#FFE500">Langwied, 1976 m</text>
+<text x="150" y="230" text-anchor="middle" fill="#fff">3K K-onnection</text><text x="6" y="246" text-anchor="start" fill="#FFE500">Maiskogel, 1570 m</text>
+<text x="86" y="330" text-anchor="start" fill="#fff">MK Maiskogelbahn</text>
+<text x="222" y="300" text-anchor="start" fill="#fff">Gletscherjet 1</text><text x="222" y="314" text-anchor="start" fill="#fff">en Panoramabahn</text>
+<text x="208" y="394" text-anchor="start" fill="#FFE500">Dalstation, 911 m</text>
+<text x="46" y="418" text-anchor="start" fill="#FFE500">Kaprun, 768 m</text><text x="70" y="374" text-anchor="start" fill="#fff">Eisbär Bar, 1040 m</text><circle cx="56" cy="368" r="3" fill="#000" stroke="#FFE500" stroke-width="3"/>
+<text x="334" y="108" text-anchor="start" fill="#000">Gletscherjet</text><text x="334" y="122" text-anchor="start" fill="#000">3 en 4</text>
+</svg></div><div>
+    <p>Vanuit het dorp ga je met de Maiskogelbahn en de 3K naar Langwied, dan met Gletscherjet 2 naar het Alpincenter en met de Gipfelbahn naar de top. Zo stijg je van 768 naar 3029 meter.</p>
+    <p>Rijd je naar het dalstation buiten het dorp, dan brengt Gletscherjet 1 of de Panoramabahn je direct naar Langwied.</p>
+    <p class="src" style="margin:0">Hoogtes kloppen, afstanden zijn niet op schaal. Kleinere liften staan hieronder bij de tijden.</p>
+    <a class="btn" style="text-decoration:none" href="https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times">Officiële pistekaart</a>
+  </div></div>
+</div></section>
+
+<section class="photo" id="lifts"><img alt="" id="bg2" src="img/2.jpg"><div class="in">
+  <div class="head"><div><h2>Liften</h2><p class="num big" id="open" style="margin-top:18px" hidden></p><p id="opent" style="margin-top:14px"></p></div>
+  <p>Dagelijkse tijden, onder voorbehoud van weer. De Kitzsteinhorn draait naar verwachting tot 17 mei 2027, de Maiskogel tot 4 april. <a href="https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times">Bekijk welke liften nu open zijn</a></p></div>
+  <div class="lg" id="lg"></div>
+</div></section>
+
+<section id="party"><div class="in">
+  <div class="head"><h2>Après-ski en feestjes</h2><p>Van donderdag 21 tot en met zondag 24 januari. Dutchweek is van 13 tot en met 16 januari, dus net voor jullie.</p></div>
+  <div class="days" id="days"></div>
+  <h2 style="margin-bottom:20px">De bars</h2>
+  <div id="pubs"></div>
+  <p style="margin-top:18px;max-width:75ch">Gecontroleerd op 30 december 2026. Bel even als je op een late sluitingstijd rekent.</p>
+</div></section>
+
+<section><div class="in"><p id="mode" style="margin-bottom:28px" hidden></p></div><div class="in">
+  <div data-list="pack"><div class="lh"><h2>Mee in de auto</h2><span></span></div><ul class="list"></ul><form class="add"><input id="add-pack" aria-label="Spullen toevoegen" placeholder="Wat moet er mee?" maxlength="120" autocomplete="off"><button>Zet erop</button></form></div>
+</div></section>
+
+<section id="road"><div class="in">
+  <div class="head"><h2>Wie is waar onderweg?</h2><p>Meld je auto aan en deel onderweg je gps-locatie. Dan ziet de groep waar je rijdt en hoelang het nog duurt.</p></div>
+  <div class="cars" id="cars"></div>
+  <p id="nocar">Nog geen auto aangemeld.</p>
+  <a class="btn" id="golive" href="onderweg.html" style="margin-top:22px;text-decoration:none">Kaart openen en locatie delen</a>
+</div></section>
+
+<section class="photo" id="todo"><img alt="" id="bg3" src="img/1.jpg"><div class="in">
+  <div data-list="todo"><div class="lh"><h2>Te doen in Kaprun</h2><span></span></div><ul class="list"></ul><form class="add"><input id="add-todo" aria-label="Plan toevoegen" placeholder="Nog een goed plan?" maxlength="120" autocomplete="off"><button>Zet erop</button></form></div>
+</div></section>
+
+<footer><div class="in"><p>Lifttijden: <a href="https://www.kitzsteinhorn.at/en/winter/information/ski-map-opening-times">kitzsteinhorn.at</a>. Vignet: <a href="https://shop.asfinag.at">shop.asfinag.at</a>.</p></div></footer>
+<div id="toast" role="status" hidden><span></span><button type="button">Ongedaan maken</button></div>
+
+<script type="module">
+import {openStore,keep,group} from './store.js';
+import {view,hm} from './logic.js';
+import {DEST} from './config.js';
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+/* Vaste foto's: bestand en uitsnede op een smal scherm */
+const PHOTOS=[{src:'img/3.jpg',pos:'38% 50%'},{src:'img/2.jpg',pos:'66% 50%'},{src:'img/1.jpg',pos:'53% 50%'}];
+
+/* Aftellen, in Nederlandse tijd (januari = UTC+1) */
+let dep='00:00';
+const target=()=>Date.parse('2027-01-21T'+dep+':00+01:00');
+function tick(){
+  const s=target()-Date.now(),go=s<=0,n=Math.ceil(s/6e4);
+  $('clock').hidden=go;$('done').hidden=!go;
+  if(go)return;
+  const d=Math.floor(n/1440),m=n%60;
+  $('d').textContent=d;$('h').textContent=Math.floor(n%1440/60);$('m').textContent=m;
+  $('dl').textContent=d===1?'dag':'dagen';$('ml').textContent=m===1?'minuut':'minuten';
+}
+const showDep=()=>{$('when').textContent='Donderdag 21 januari 2027'+(dep!=='00:00'?' om '+dep:'')};
+tick();setInterval(tick,1000);
+
+/* Elke dag een andere foto */
+let step=0;
+const now=new Date(),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+function photo(){
+  const set=PHOTOS;
+  const at=k=>set[(day+step+k)%set.length];
+  ['bg','bg2','bg3'].forEach((id,k)=>{const{src:s,pos}=at(k);if($(id).getAttribute('src')!==s)$(id).src=s;$(id).style.objectPosition=pos||'50% 50%'});
+}
+let store=null;
+photo();
+$('nextp').onclick=()=>{step++;photo()};
+
+/* Lifttijden winter 2026/27, bron kitzsteinhorn.at */
+const L=[['Van Kaprun naar boven',[['MK Maiskogelbahn','8:30','16:30'],['3K K-onnection','9:00','16:15'],['Gletscherjet 1','8:15','16:45','15:30'],['Panoramabahn','8:15','16:30','15:30'],['Gletscherjet 2','8:30','16:30','16:00'],['Langwiedbahn','9:00','16:30']]],
+['Naar de top',[['Gletscherjet 3 en 4','9:00','15:40'],['Gipfelbahn','9:00','16:00','15:30'],['Gletschershuttle','9:00','15:30','15:15']]],
+['Op de gletsjer',[['Kristallbahn','9:00','15:30'],['Schmiedingerbahn','9:00','15:30'],['Sonnenkarbahn 1 en 2','9:00','15:30'],['Magnetköpfllift','9:00','15:30'],['Schneehasenlift','9:00','15:30'],['Kitzlift 1 en 2','9:00','15:45'],['Maurerlift','9:00','15:45']]],
+['Maiskogel en Lechnerberg',[['Almbahn Kaprun','9:00','16:00'],['Maisilifte','9:00','16:00'],['Lechnerberglifte','9:00','16:00']]]];
+const mins=t=>{const[a,b]=t.split(':');return a*60+ +b},pc=t=>(mins(t)-480)/540*100;
+const grp=([t,r])=>`<h3>${t}</h3>`+r.map(([n,a,b,u])=>`<div class="lift"><span>${n}</span><span class="t">${a} – ${b}</span><div class="tr"><i style="margin-left:${pc(a)}%;width:${pc(b)-pc(a)}%"></i></div>${u?`<small>Laatste keer omhoog ${u}</small>`:''}</div>`).join('');
+$('lg').innerHTML='<div>'+L.slice(0,2).map(grp).join('')+'</div><div>'+L.slice(2).map(grp).join('')+'</div>';
+
+/* Feestjes en bars, met bron */
+const SCH='https://www.hotel-schuetthof.at/en/apres-ski-zell-am-see',KAP='https://www.kaprun.at/en/events',SND='https://www.zellamsee-kaprun.com/en/event/schmitten-sound~13886';
+const D=[['Donderdag 21',[['Nachtskiën','tot 20:30','Piste 6, Schmittenhöhe, Zell am See. Bij goed weer.',SCH]]],
+['Vrijdag 22',[['Schmitten Sound','vanaf 11:00','Live muziek op de Schmittenhöhe, gratis met skipas.',SND],['Mystic Mountain','17:30','Diner bij maanlicht, Gletschermühle, 2450 m.','https://www.kitzsteinhorn.at/en/service/news-events/events/winter/mystic-mountain']]],
+['Zaterdag 23',[['Sounds on Top','12:00','Livebands bij de Gletschermühle, Kitzsteinhorn, 2450 m.','https://www.kitzsteinhorn.at/en/service/news-events/events/winter/sounds-on-top'],['Schmitten Sound','vanaf 14:00','Live muziek op de Schmittenhöhe.',SND]]],
+['Zondag 24',[['Schmitten Sound','vanaf 12:30','Live muziek op de Schmittenhöhe.',SND]]]];
+$('days').innerHTML=D.map(([d,e])=>`<div class="day"><h3>${d}</h3>${e.map(([n,t,w,u])=>`<p><b>${n}, ${t}</b>${w} <a href="${u}">Info</a></p>`).join('')}</div>`).join('');
+const B=[['Eisbär Bar','Langs de piste op de Maiskogel, 1040 m. Schaufelbergstraße 687, Kaprun','Elke dag 9:00 – 19:00','Parasolbar met zonneterras en après-skimuziek.','https://www.zellamsee-kaprun.com/en/poi/eisbar-bar~1749'],
+['Baumbar','Sigmund-Thun-Straße 4, Kaprun','Do en zo 11:00 – 2:00, vr en za 11:00 – 5:00',"Après-ski binnen en buiten, daarna club met dj's en live-acts.",'https://www.zellamsee-kaprun.com/en/poi/baumbar~1536'],
+['Kitsch & Bitter','Wilhelm-Fazokas-Straße 7b, Kaprun','Do en zo 12:00 – 2:00, vr en za 12:00 – 4:00',"Restaurant en bar met dj's in het centrum. Woensdag dicht.",'https://www.kitschundbitter.at/en/the-bar/'],
+['Parasol','Terras van het Alpincenter, Kitzsteinhorn, 2450 m','Tijden niet gepubliceerd','Parasolbar met après-skihits midden in het skigebied.','https://www.kitzsteinhorn.at/en/winter/huts-restaurants/parasol-umbrella-bar-r72'],
+['Cabrio','Dalstation areitXpress, Salzachtalbundesstraße 22, Zell am See','Elke dag 10:00 – 20:00','Après-ski onder een dak dat bij mooi weer opengaat.','https://www.zellamsee-kaprun.com/en/poi/apres-ski-bar-cabrio~1605'],
+['Villa Crazy Daisy','Salzmannstraße 8, Zell am See','Elke dag 10:00 – 0:30','Après vanaf 15:00 op het terras, elke dag een band.',SCH],
+['Insider','Kreuzgasse 1, Zell am See','Vanaf 14:00, sluitingstijd onbekend',"Drankjes en dj's in het centrum.",SCH],
+['Pinzgauer Diele','Anton-Wallner-Straße 6, Zell am See','Vanaf 16:00, sluitingstijd onbekend',"Bar en disco met internationale dj's.",SCH]];
+$('pubs').innerHTML=B.map(([n,a,t,w,u])=>`<div class="pub"><h3>${n.replace('&','&amp;')}</h3><div><b>${t}</b><br>${w}</div><div>${a}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(n+' '+(a.includes('Zell')?'Zell am See':'Kaprun'))}">Kaart</a> &nbsp; <a href="${u}">Bron</a></div></div>`).join('');
+
+/* Sneeuwbericht uit snow.json */
+function snow(s){
+  if(!s){$('sdate').textContent='Er is nog geen sneeuwbericht opgeslagen.';return}
+  $('sdate').textContent='Stand van '+s.date+'.';
+  $('sbody').hidden=false;
+  $('stakes').replaceChildren(...(s.depths||[]).map(p=>{const w=el('div','stake'),pit=el('div','pit'),f=el('div','fill'),n=el('span','num',p.cm);n.append(el('i','','cm'));f.style.height=Math.min(92,p.cm/230*100)+'%';f.append(n);pit.append(f);w.append(pit,el('b','',p.name),el('span','m',p.alt+' m'));return w}));
+  const mx=Math.max(10,...(s.forecast||[]).map(f=>f.cm));
+  $('fc').replaceChildren(...(s.forecast||[]).map(f=>{const li=el('li'),t=el('span'),i=el('i');i.style.width=f.cm/mx*100+'%';t.append(i);li.append(el('span','',f.day),t,el('b','',String(f.cm).replace('.',',')+' cm'));return li}));
+  $('fresh').textContent=s.fresh||'';
+  $('ssrc').textContent=s.note||'';
+  if(s.liftsOpen!=null){$('open').hidden=false;$('open').textContent=s.liftsOpen;$('open').append(el('i','',' van '+s.liftsTotal+' open'));$('opent').textContent=s.slopes+' ('+s.date+')'}
+}
+
+/* Lijsten */
+const box=k=>document.querySelector(`[data-list=${k}]`),rows=new Map();
+let undo=null,tt,ready=false,base={};
+const save=(id,v)=>store.set('items/'+id,v);
+function toast(x,f){const t=$('toast');t.hidden=false;t.firstChild.textContent=x;t.lastChild.hidden=!f;undo=f;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
+$('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo?.()};
+const fail=()=>toast('Opslaan lukte niet. Heb je internet en klopt de groepslink?');
+function row(id){
+  const li=el('li'),l=el('label'),c=el('input'),s=el('span'),x=el('span','x'),n=el('small'),b=el('button','del','×');
+  c.type='checkbox';c.id='c-'+id;b.type='button';s.append(x,n);l.append(c,s);li.append(l,b);
+  const r={li,c,x,n,b};
+  c.onchange=()=>{const v=c.checked;save(id,{...r.data,done:v}).catch(()=>{c.checked=!v;fail()})};
+  b.onclick=()=>{const old={...r.data};(base[id]?save(id,{...old,gone:true}):store.remove('items/'+id)).then(()=>toast(old.text+' is weg.',()=>save(id,old).catch(fail)),fail)};
+  return r;
+}
+function lists(docs){
+  const seen=new Set();
+  for(const k of['pack','todo']){
+    const ul=box(k).querySelector('ul'),it=docs.filter(d=>d.data.list===k).sort((a,b)=>a.data.order-b.data.order);
+    it.forEach(({id,data},i)=>{seen.add(id);let r=rows.get(id);if(!r)rows.set(id,r=row(id));
+      r.data=data;r.c.checked=!!data.done;r.x.textContent=data.text;r.n.textContent=data.note||'';r.n.hidden=!data.note;r.b.setAttribute('aria-label',data.text+' verwijderen');
+      if(ul.children[i]!==r.li)ul.insertBefore(r.li,ul.children[i]||null)});
+    box(k).querySelector('.lh span').textContent=it.length?it.filter(d=>d.data.done).length+' van '+it.length:'';
+    ul.querySelector('.empty')?.remove();
+    if(!it.length)ul.append(el('li','empty','Nog niets op de lijst.'));
+  }
+  for(const[id,r]of rows)if(!seen.has(id)){r.li.remove();rows.delete(id)}
+}
+const msg=t=>{if(!ready)for(const k of['pack','todo'])box(k).querySelector('ul').replaceChildren(el('li','empty',t))};
+msg('Lijst wordt geladen.');
+for(const k of['pack','todo'])box(k).querySelector('form').onsubmit=e=>{
+  e.preventDefault();const i=$('add-'+k),t=i.value.trim();if(!t)return;
+  if(!store)return toast('De lijst is nog niet geladen.');
+  i.value='';save(crypto.randomUUID(),{list:k,text:t,done:false,order:Date.now()}).catch(()=>{i.value=t;fail()});
+};
+$('dep').onchange=e=>{const v=e.target.value;if(!/^\d\d:\d\d$/.test(v))return;const o=dep;dep=v;showDep();tick();
+  store?.set('depart',v).catch(()=>{dep=o;e.target.value=o;showDep();tick();fail()})};
+
+/* Auto's: live uit de groep, delen gebeurt op onderweg.html */
+function road(all){
+  const now=Date.now(),cs=Object.values(all).map(c=>({...c,v:view(c,DEST,now)})).sort((a,b)=>(a.v.left??1e9)-(b.v.left??1e9));
+  $('cars').replaceChildren(...cs.map(c=>{const w=el('div','car'),v=c.v,bar=el('div','way'),i=el('i');bar.append(i);
+    i.style.width=(v.state==='off'?0:v.state==='there'?100:Math.max(4,100-v.meters/9600))+'%';
+    w.append(el('h3','',c.name),el('div','num left',v.state==='off'?'Deelt niet':v.state==='there'?'Er!':hm(v.left)+' uur'),bar);
+    if(v.state==='live'||v.state==='stale')w.append(el('p','',`Nog ${Math.round(v.meters/1000)} km${v.state==='stale'?', maar al even geen nieuwe locatie':''}.`));
+    return w}));
+  $('nocar').hidden=cs.length>0;
+}
+
+fetch('snow.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(snow).catch(()=>{$('sdate').textContent='Het sneeuwbericht kon niet worden geladen.'});
+(async()=>{
+  $('golive').href='onderweg.html'+keep;
+  if(!keep){$('mode').hidden=false;$('mode').textContent='Je opent de pagina zonder groepslink. Wat je hier afvinkt, zie je alleen op dit apparaat.';$('nocar').textContent='Open de groepslink om de auto\'s te zien.';$('golive').hidden=true}
+  const slow=setTimeout(()=>msg('Laden duurt lang. Heb je internet?'),10000);
+  try{base=await(await fetch('items.json',{cache:'no-cache'})).json();store=await openStore()}catch(e){console.error(e);clearTimeout(slow);return msg('De lijst kon niet worden geladen.')}
+  let last={};
+  store.watch(g=>{clearTimeout(slow);last=g;
+    if(!ready){for(const k of['pack','todo'])box(k).querySelector('ul').replaceChildren();ready=true}
+    lists(Object.entries({...base,...g.items}).filter(([,d])=>!d.gone).map(([id,data])=>({id,data})));
+    if(/^\d\d:\d\d$/.test(g.depart||'')){dep=g.depart;if(document.activeElement!==$('dep'))$('dep').value=dep;showDep();tick()}
+    if(keep)road(g.cars||{});
+  },()=>{clearTimeout(slow);msg('Deze groepslink werkt niet (meer).')});
+  setInterval(()=>keep&&road(last.cars||{}),30000);
+})();
+</script>
+</body>
+</html>

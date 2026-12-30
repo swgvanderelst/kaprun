@@ -1,0 +1,43 @@
+{
+  "date": "30 december 2026",
+  "depths": [
+    {
+      "name": "Dal",
+      "alt": 768,
+      "cm": 40
+    },
+    {
+      "name": "Midden",
+      "alt": 1700,
+      "cm": 170
+    },
+    {
+      "name": "Berg",
+      "alt": 3029,
+      "cm": 195
+    }
+  ],
+  "forecast": [
+    {
+      "day": "Donderdag",
+      "cm": 23
+    },
+    {
+      "day": "Vrijdag",
+      "cm": 1.4
+    },
+    {
+      "day": "Zaterdag",
+      "cm": 8
+    },
+    {
+      "day": "Zondag",
+      "cm": 13
+    }
+  ],
+  "fresh": "De afgelopen 5 dagen viel er niets, de komende 5 dagen wordt 45 cm verwacht.",
+  "note": "Bron: skiinfo.de. Een andere bron, schneehoehen.de, meldt 110 cm in het dal.",
+  "liftsOpen": 22,
+  "liftsTotal": 24,
+  "slopes": "25 van 28 pistes open"
+}
