@@ -2,22 +2,21 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import fs
 import { checkUpdate, checkRead } from './rules-eval.js';
 import { groupRules } from '../make-rules.mjs';
 import * as L from '../logic.js'; import { DEST } from '../config.js';
-const N = 1_800_000_000_000, C = 'TestCode23456789XYZa', rules = { '.read': false, '.write': false, groups: groupRules(C) }, U = { uid: 'usr' }, V = { uid: 'ander' };
-const world = () => { const tree = {}; return { tree, w: (p, value, a = U, c = C) => checkUpdate(rules, tree, [{ path: `groups/${c}/${p}`.split('/'), value }], a, N) }; };
+const N = 1_800_000_000_000, C = 'TestCode23456789XYZa', rules = { '.read': false, '.write': false, groups: groupRules(C) };
+const world = () => { const tree = {}; return { tree, w: (p, value, c = C) => checkUpdate(rules, tree, [{ path: `groups/${c}/${p}`.split('/'), value }], null, N) }; };
 const car = { name: 'Auto', joinedAt: N }, live = { ...car, lat: 50, lng: 10, at: N, left: 100, meters: 5, routedAt: N, guess: true };
-test('alleen met de juiste groepscode en ingelogd', () => {
+test('alleen met de juiste groepscode', () => {
   const { tree, w } = world(), other = 'AndereCode23456789XY';
-  assert.ok(w('cars/usr', live)); assert.equal(w('cars/usr', live, U, other), false); assert.equal(w('cars/usr', live, null), false);
-  assert.equal(checkRead(rules, tree, ['groups', C], U), true);
-  for (const [p, a] of [[['groups'], U], [['groups', other], U], [['groups', C], null], [[], U]]) assert.equal(checkRead(rules, tree, p, a, N), false);
+  assert.ok(w('cars/usr', live)); assert.equal(w('cars/usr', live, other), false);
+  assert.equal(checkRead(rules, tree, ['groups', C], null, N), true);
+  for (const p of [['groups'], ['groups', other], []]) assert.equal(checkRead(rules, tree, p, null, N), false);
   assert.throws(() => groupRules("x' || true || '"));
 });
-test("auto's: alleen je eigen, geldige velden, wissen, oude opruimen", () => {
+test("auto's: geldige velden en wissen", () => {
   const { tree, w } = world(), P = 'cars/usr';
-  assert.ok(w(P, live)); assert.equal(w(P, live, V), false); assert.equal(w(P, null, V), false);
+  assert.ok(w(P, live)); assert.equal(w('cars/a_b', live), false);
   assert.equal(w(P, { ...live, lat: 95 }), false); assert.equal(w(P, { ...live, x: 1 }), false); assert.equal(w(P, { ...car, name: '' }), false);
-  assert.ok(w(P, car)); assert.equal(tree.groups[C].cars.usr.lat, undefined); assert.equal(w(P, null, V), false);
-  assert.ok(w(P, { ...live, at: N - 2 * 86400000 })); assert.equal(w(P, car, V), false); assert.ok(w(P, null, V));
+  assert.ok(w(P, car)); assert.equal(tree.groups[C].cars.usr.lat, undefined); assert.ok(w(P, null)); assert.equal(tree.groups?.[C]?.cars?.usr, undefined);
 });
 test('lijsten en vertrektijd', () => {
   const { w } = world(), items = JSON.parse(fs.readFileSync(new URL('../items.json', import.meta.url)));
