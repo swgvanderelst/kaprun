@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700&display=swap">
 <style>
-:root{--bg:#000;--y:#FFE500;--card:#141414;--mut:#b8f5cd;--mint:#b8f5cd;--disp:Anton,Impact,"Arial Narrow Bold",sans-serif}
+:root{--bg:#000;--pink:#ffc6dd;--blue:#bfe0ff;--lila:#d9ccff;--card:#141414;--mut:#b8f5cd;--mint:#b8f5cd;--disp:Anton,Impact,"Arial Narrow Bold",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--mint);font:500 17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;color-scheme:dark}
@@ -41,7 +41,7 @@ section,footer{padding:clamp(44px,7vw,88px) max(5vw,16px)}
 #clock small{font-family:var(--disp);text-transform:uppercase;font-size:clamp(20px,2.8vw,32px);line-height:1;display:block;margin-top:6px}
 #done{color:var(--mint);font-size:clamp(64px,15vw,170px)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
-.btn{min-height:48px;padding:8px 18px;border:2px solid var(--y);border-radius:16px;background:#000;color:var(--mint);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn{min-height:48px;padding:8px 18px;border:2px solid var(--pink);border-radius:16px;background:#000;color:var(--mint);font-weight:700;display:inline-flex;align-items:center;gap:8px}
 .btn.dim{background:#000000b8;border-color:#0000}
 .btn[disabled]{opacity:.6}
 #how{background:#000000d9;border-radius:24px;padding:18px;margin-top:10px;max-width:520px}
@@ -56,15 +56,15 @@ section,footer{padding:clamp(44px,7vw,88px) max(5vw,16px)}
 .stakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px)}
 .stake{display:flex;flex-direction:column}
 .stake .pit{height:270px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
-.stake .pit::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12px;margin-left:-6px;background:repeating-linear-gradient(var(--y) 0 27px,#000 27px 54px)}
-.stake .fill{background:#30404c;border-top:12px solid #fff;position:relative;border-radius:46% 54% 0 0/16px 16px 0 0;padding:8px 4px 0;text-align:center;min-height:calc(28px + clamp(34px,6vw,56px))}
+.stake .pit::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12px;margin-left:-6px;background:repeating-linear-gradient(var(--pink) 0 27px,#000 27px 54px)}
+.stake .fill{background:#30404c;border-top:12px solid var(--blue);position:relative;border-radius:46% 54% 0 0/16px 16px 0 0;padding:8px 4px 0;text-align:center;min-height:calc(28px + clamp(34px,6vw,56px))}
 .stake .num{font-size:clamp(34px,6vw,56px)}
 .stake .num i{font-style:normal;text-transform:none;font-size:.45em;margin-left:3px}
-.stake b{border-top:4px solid var(--y);padding-top:10px}
+.stake b{border-top:4px solid var(--pink);padding-top:10px}
 .stake span.m,.src{color:var(--mut)}
 .fc{list-style:none;margin:16px 0 0;padding:0}
 .fc li{display:grid;grid-template-columns:92px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:9px 0}
-.fc i{display:block;height:20px;background:#fff;border-radius:6px;min-width:4px}
+.fc i{display:block;height:20px;background:var(--blue);border-radius:6px;min-width:4px}
 .fc b{text-align:right;font-variant-numeric:tabular-nums}
 .src{font-size:15px;margin-top:20px;max-width:75ch}
 #map{padding-top:0}
@@ -79,7 +79,7 @@ section,footer{padding:clamp(44px,7vw,88px) max(5vw,16px)}
 .lift{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0}
 .lift .t{font-variant-numeric:tabular-nums;font-weight:700}
 .lift .tr{grid-column:1/-1;height:8px;border-radius:4px;background:#ffffff33;margin-top:5px}
-.lift .tr i{display:block;height:100%;border-radius:4px;background:var(--y)}
+.lift .tr i{display:block;height:100%;border-radius:4px;background:var(--lila)}
 .lift small{grid-column:1/-1;font-size:14px;margin-top:4px}
 .lg h3{margin-bottom:8px}.lg h3:not(:first-child){margin-top:28px}
 #party{background:var(--card)}
@@ -87,7 +87,7 @@ section,footer{padding:clamp(44px,7vw,88px) max(5vw,16px)}
 .day{background:#000;border-radius:24px;padding:18px}
 #party .day h3{margin-bottom:12px}
 .day p{margin-top:12px}.day b{display:block;font-size:18px;line-height:1.3}
-.pub{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:4px 28px;padding:18px 0;border-top:3px solid var(--y)}
+.pub{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:4px 28px;padding:18px 0;border-top:3px solid var(--pink)}
 .pub h3{font-size:32px}
 .pub b{font-size:18px}
 .pub a{font-weight:700}
@@ -97,8 +97,8 @@ section,footer{padding:clamp(44px,7vw,88px) max(5vw,16px)}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-bottom:1px solid #ffffff38}
 .list label{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:center;min-height:56px;padding:8px 0;cursor:pointer;font-size:19px;font-weight:700;overflow-wrap:anywhere}
-.list input{appearance:none;width:30px;height:30px;margin:0;border:3px solid var(--y);border-radius:9px;background:transparent;cursor:pointer}
-.list input:checked{background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.6'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.5'/%3E%3C/svg%3E") center/24px no-repeat}
+.list input{appearance:none;width:30px;height:30px;margin:0;border:3px solid var(--pink);border-radius:9px;background:transparent;cursor:pointer}
+.list input:checked{background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.6'%3E%3Cpath d='M5 12.5l4.6 4.6L19 7.5'/%3E%3C/svg%3E") center/24px no-repeat}
 .list input:checked+span .x{text-decoration:line-through;opacity:.6}
 .list small{display:block;font-size:15px;font-weight:500;line-height:1.35;margin-top:2px}
 .del{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;opacity:.7}
@@ -106,7 +106,7 @@ section,footer{padding:clamp(44px,7vw,88px) max(5vw,16px)}
 .add{display:flex;gap:8px;margin-top:16px}
 .add input,.car select,.car input,#newcar input{flex:1;width:100%;min-height:50px;padding:8px 14px;border:0;border-radius:16px;background:#262626;color:var(--mint);font-size:16px;font-weight:500}
 ::placeholder{color:var(--mint);opacity:.75}
-.add button,#newcar button{min-height:50px;padding:0 20px;border:2px solid var(--y);border-radius:16px;background:#000;color:var(--mint);font-weight:700}
+.add button,#newcar button{min-height:50px;padding:0 20px;border:2px solid var(--pink);border-radius:16px;background:#000;color:var(--mint);font-weight:700}
 .empty{padding:14px 0}
 #todo{padding-block:clamp(64px,11vw,140px)}
 #todo::after{background:linear-gradient(#000,#0000 18% 82%,#000),linear-gradient(90deg,#000000d1,#00000099)}
@@ -115,14 +115,14 @@ section,footer{padding:clamp(44px,7vw,88px) max(5vw,16px)}
 .car{background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px}
 .car .lh{margin:0}
 .car .num.left{font-size:54px}
-.car .way{height:12px;border-radius:6px;background:#2e2e2e}.car .way i{display:block;height:100%;border-radius:6px;background:var(--y)}
+.car .way{height:12px;border-radius:6px;background:#2e2e2e}.car .way i{display:block;height:100%;border-radius:6px;background:var(--pink)}
 .car label,#newcar label{display:grid;gap:6px;font-weight:700}
 
 .car a.btn{text-decoration:none;justify-content:center}
 #newcar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:28px}
 footer{padding-block:32px;font-size:15px}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#262626;color:var(--mint);border-radius:18px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;z-index:9;min-height:56px}
-#toast button{min-height:42px;border:2px solid var(--y);border-radius:12px;background:#000;color:var(--mint);font-weight:700;padding:0 14px}
+#toast button{min-height:42px;border:2px solid var(--pink);border-radius:12px;background:#000;color:var(--mint);font-weight:700;padding:0 14px}
 @media(max-width:900px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.two,.snow,.lg,.mapg,.pub{grid-template-columns:minmax(0,1fr)}.lg>div+div{margin-top:-4px}.stake .pit{height:220px}}
 @media(max-width:600px){#newcar,.days{grid-template-columns:minmax(0,1fr)}}
@@ -163,10 +163,10 @@ footer{padding-block:32px;font-size:15px}
   <div class="head"><h2>Het skigebied</h2></div>
   <div class="mapg"><div><svg viewBox="0 0 420 440" role="img" aria-label="Schema van het skigebied: van Kaprun op 768 meter via Maiskogel, Langwied en Alpincenter naar de top op 3029 meter">
 <path d="M0 440V424L34 413Q62 350 86 306L100 282L118 255Q132 262 150 300L172 372L196 390Q206 300 222 216Q246 168 276 138L312 109L352 60L380 44L388 26L396 48L420 92V440Z" fill="#3a3a3a"/>
-<path d="M222 216Q246 168 276 138L312 109L352 60L380 44L388 26L396 48L420 92V150L398 128L376 158L352 140L326 176L300 164L276 200L250 194Z" fill="#fff"/>
-<g fill="none" stroke-linecap="round"><path d="M66 355L116 255" stroke="#fff" stroke-width="2"/><path d="M34 413L100 282" stroke="#FFE500" stroke-width="4"/><path d="M196 390L222 216" stroke="#FFE500" stroke-width="4"/><path d="M222 216L276 138" stroke="#FFE500" stroke-width="4"/><path d="M276 138L312 109" stroke="#000" stroke-width="4"/><path d="M312 109L352 60" stroke="#000" stroke-width="4"/><path d="M352 60L380 44" stroke="#000" stroke-width="4"/>
-<path d="M100 282Q160 262 222 216" stroke="#FFE500" stroke-width="4"/><path d="M276 138Q318 64 380 44" stroke="#FFE500" stroke-width="4"/></g>
-<circle cx="34" cy="413" r="5" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="100" cy="282" r="5" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="196" cy="390" r="5" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="222" cy="216" r="5" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="276" cy="138" r="5" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="380" cy="44" r="5" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="312" cy="109" r="3" fill="#000" stroke="#FFE500" stroke-width="3"/><circle cx="352" cy="60" r="3" fill="#000" stroke="#FFE500" stroke-width="3"/>
+<path d="M222 216Q246 168 276 138L312 109L352 60L380 44L388 26L396 48L420 92V150L398 128L376 158L352 140L326 176L300 164L276 200L250 194Z" fill="#6f8ba6"/>
+<g fill="none" stroke-linecap="round"><path d="M66 355L116 255" stroke="#bfe0ff" stroke-width="2"/><path d="M34 413L100 282" stroke="#ffc6dd" stroke-width="4"/><path d="M196 390L222 216" stroke="#ffc6dd" stroke-width="4"/><path d="M222 216L276 138" stroke="#ffc6dd" stroke-width="4"/><path d="M276 138L312 109" stroke="#d9ccff" stroke-width="4"/><path d="M312 109L352 60" stroke="#d9ccff" stroke-width="4"/><path d="M352 60L380 44" stroke="#d9ccff" stroke-width="4"/>
+<path d="M100 282Q160 262 222 216" stroke="#ffc6dd" stroke-width="4"/><path d="M276 138Q318 64 380 44" stroke="#ffc6dd" stroke-width="4"/></g>
+<circle cx="34" cy="413" r="5" fill="#000" stroke="#ffc6dd" stroke-width="3"/><circle cx="100" cy="282" r="5" fill="#000" stroke="#ffc6dd" stroke-width="3"/><circle cx="196" cy="390" r="5" fill="#000" stroke="#ffc6dd" stroke-width="3"/><circle cx="222" cy="216" r="5" fill="#000" stroke="#ffc6dd" stroke-width="3"/><circle cx="276" cy="138" r="5" fill="#000" stroke="#ffc6dd" stroke-width="3"/><circle cx="380" cy="44" r="5" fill="#000" stroke="#ffc6dd" stroke-width="3"/><circle cx="312" cy="109" r="3" fill="#000" stroke="#ffc6dd" stroke-width="3"/><circle cx="352" cy="60" r="3" fill="#000" stroke="#ffc6dd" stroke-width="3"/>
 <text x="372" y="20" text-anchor="end" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Top, 3029 m</text><text x="300" y="74" text-anchor="end" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gipfelbahn</text>
 <text x="266" y="130" text-anchor="end" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Alpincenter, 2450 m</text><text x="262" y="145" text-anchor="end" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Parasol-bar</text>
 <text x="240" y="180" text-anchor="end" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gletscherjet 2</text><text x="212" y="204" text-anchor="end" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Langwied, 1976 m</text>
@@ -174,7 +174,7 @@ footer{padding-block:32px;font-size:15px}
 <text x="86" y="330" text-anchor="start" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">MK Maiskogelbahn</text>
 <text x="222" y="300" text-anchor="start" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gletscherjet 1</text><text x="222" y="314" text-anchor="start" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">en Panoramabahn</text>
 <text x="208" y="394" text-anchor="start" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Dalstation, 911 m</text>
-<text x="46" y="418" text-anchor="start" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Kaprun, 768 m</text><text x="70" y="374" text-anchor="start" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Eisbär Bar, 1040 m</text><circle cx="56" cy="368" r="3" fill="#000" stroke="#FFE500" stroke-width="3"/>
+<text x="46" y="418" text-anchor="start" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Kaprun, 768 m</text><text x="70" y="374" text-anchor="start" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Eisbär Bar, 1040 m</text><circle cx="56" cy="368" r="3" fill="#000" stroke="#ffc6dd" stroke-width="3"/>
 <text x="334" y="108" text-anchor="start" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Gletscherjet</text><text x="334" y="122" text-anchor="start" fill="#b8f5cd" stroke="#000" stroke-width="4" stroke-linejoin="round" paint-order="stroke">3 en 4</text>
 </svg></div><div>
     <p>Vanuit het dorp ga je met de Maiskogelbahn en de 3K naar Langwied, dan met Gletscherjet 2 naar het Alpincenter en met de Gipfelbahn naar de top. Zo stijg je van 768 naar 3029 meter.</p>
