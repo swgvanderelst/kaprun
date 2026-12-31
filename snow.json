@@ -20,22 +20,26 @@
   "forecast": [
     {
       "day": "Donderdag",
-      "cm": 23
+      "cm": 28
     },
     {
       "day": "Vrijdag",
-      "cm": 1.4
+      "cm": 1.5
     },
     {
       "day": "Zaterdag",
-      "cm": 8
+      "cm": 9
     },
     {
       "day": "Zondag",
-      "cm": 13
+      "cm": 12
+    },
+    {
+      "day": "Maandag",
+      "cm": 11
     }
   ],
-  "fresh": "De afgelopen 5 dagen viel er niets, de komende 5 dagen wordt 45 cm verwacht.",
+  "fresh": "De afgelopen 5 dagen viel er niets, de komende 5 dagen wordt 61 cm verwacht.",
   "note": "Bron: skiinfo.de. Een andere bron, schneehoehen.de, meldt 110 cm in het dal.",
   "liftsOpen": 22,
   "liftsTotal": 24,
